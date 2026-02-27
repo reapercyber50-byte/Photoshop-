@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>🖼️ Gallery</title>
+<style>body{font-family:Arial;background:#222;color:#fff;padding:20px}h1{text-align:center}img{display:inline-block;margin:5px;width:200px;border-radius:10px;box-shadow:0 5px 15px rgba(0,0,0,.5);cursor:pointer}img:hover{transform:scale(1.05)}</style>
+</head>
+<body>
+<h1>Stolen Photos (<?=count(glob('stolen_photos/*/*.{jpg,jpeg,png}',GLOB_BRACE))?>)</h1>
+<div>
+<?php
+foreach(glob('stolen_photos/*/*.{jpg,jpeg,png,gif,webp}',GLOB_BRACE)as$file){
+    $size=round(filesize($file)/1024,1);
+    echo '<img src="'.$file.'" title="'.$file.' ('.$size.'KB)" onclick="window.open(this.src)">';
+}
+if(empty(glob('stolen_photos/*')))echo '<p style="text-align:center;color:#888">No photos yet. SMS යවන්න!</p>';
+?>
+</div>
+</body>
+</html>
